@@ -24,7 +24,10 @@ RUN /bin/bash -l -c "gem install nori:2.6.0 test-kitchen:2.7.2 octokit:4.18.0 se
 # requires `-v /dev/vboxdrv:/dev/vboxdrv` when running
 ARG INSTALL_VAGRANT
 RUN if [ -n "${INSTALL_VAGRANT}" ]; then \
-    apt-get install -y virtualbox && wget https://releases.hashicorp.com/vagrant/2.2.9/vagrant_2.2.9_x86_64.deb && dpkg -i vagrant_2.2.9_x86_64.deb && rm vagrant_2.2.9_x86_64.deb \
+    apt-get install -y virtualbox && \
+    wget https://releases.hashicorp.com/vagrant/2.2.9/vagrant_2.2.9_x86_64.deb && \
+    echo "d06038b68a97a38369220838f0d21c50f9f09b693cf0458cad872864bb7ee09b  vagrant_2.2.9_x86_64.deb" | sha256sum -c - && \
+    dpkg -i vagrant_2.2.9_x86_64.deb && rm vagrant_2.2.9_x86_64.deb \
     ; fi
 
 # Install docker. Requires `-v /var/run/docker.sock:/var/run/docker.sock` when running to use the host's docker daemon
